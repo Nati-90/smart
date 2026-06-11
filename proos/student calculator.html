@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator</title>
+    <style>
+         :root {
+    --body-bg: #f5f5f56f;
+    --card-bg: #ffffff;
+    --box-color: #e5e7eb;
+    --text-color: #111827;
+    --label-color: #6b7280;
+ }
+ .dark-mode {
+    --body-bg: #1f2937;
+    --card-bg: #374151;
+    --box-color: #4b5563;
+    --text-color: #f9fafb;
+    --label-color: #9ca3af;
+ }
+ body { 
+    background-color: rgb(54, 116, 82);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+ }
+ div {
+    background-color: rgb(65, 74, 69);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    width: 400px;
+
+     display: flex;
+    flex-direction: column;
+    justify-content: center;
+ }
+ input  {
+  margin: 5px 0;
+  padding: 10px;
+  background-color: transparent;
+    border: 2px solid ;
+  border-radius: 5px;
+ }
+ button {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 200px;
+  align-self: center;
+ }
+ h2 {
+    text-align: center;
+    margin-top: 20px;
+    
+ }
+
+    </style>
+</head>
+<body>
+        <h1>Student grade calculator</h1>
+  <div>
+    <h2 >Enter the marks</h2>
+            <input type="number" placeholder="enter the marks">
+                <input type="number" placeholder="enter the marks">
+                <input type="number" placeholder="enter the marks">
+                <input type="number" placeholder="enter the marks">
+                <input type="number" placeholder="enter the marks">
+                <button>Calculate</button>
+            <p id="total"></p>   
+            <p id="average"></p>
+            <p id="grade"></p>
+            <p id="highest"></p>
+            <p id="lowest"></p>
+            <p id="passing"></p>
+  </div>
+    <script>
+        const inputs = document.querySelectorAll('input[type="number"]');
+        const calculateBtn = document.querySelector('button');
+        const total = document.getElementById('total');
+        const average = document.getElementById('average');
+        const grade = document.getElementById('grade');
+        const highest = document.getElementById('highest');
+        const lowest = document.getElementById('lowest');
+        const passing = document.getElementById('passing');
+        
+        calculateBtn.addEventListener('click', () => {
+
+             let sum = 0;
+                inputs.forEach(input => {
+                    sum = sum + parseFloat(input.value) || 0;
+                  });
+          
+              total.textContent = `Total: ${sum}`;
+
+              let avg = sum / inputs.length;
+              average.textContent = `Average: ${avg.toFixed(2)}`;
+             let gradeValue = '';
+             if(avg >= 90) {
+                gradeValue = 'A';
+             } else if(avg >= 80) {
+                gradeValue = 'B';
+             } else if(avg >= 70) {
+                gradeValue = 'C';
+             } else if(avg >= 60) {
+                gradeValue = 'D';
+             } else {
+                gradeValue = 'F';
+             }
+
+             let passingm = '';
+                if(avg >= 60) {
+                    passingm = 'Passed';
+                } else {
+                    passingm = 'Failed';
+                }
+                passing.textContent = `Result: ${passingm}`;
+                
+             grade.textContent = `Grade: ${gradeValue}`;
+             highest.textContent = `Highest: ${Math.max(...Array.from(inputs).map(input => parseFloat(input.value) || 0))}`;
+             lowest.textContent = `Lowest: ${Math.min(...Array.from(inputs).map(input => parseFloat(input.value) || 0))}`;
+                
+        })
+
+
+    </script>
+</body>
+</html>

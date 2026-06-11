@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow</title>
+    <link rel="icon" type="image/png" href="projectk/flaticon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(45deg, #084b73 , #301159 );
+            height: 100vh;
+            width: 100%;
+            color: white;
+            position: relative;
+            position: relative;
+   
+        }
+        
+        .container {
+            height: 400px;
+            width: 600px;
+            background-color: rgba(255, 255, 255, 0.20);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 10px;
+            z-index: 1;
+        }
+       
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 180px;
+            height: 180px;
+            background-color: red;
+            border-radius: 10px;
+           
+            
+           
+        }
+         .clock {
+             backdrop-filter: blur(40px);
+             display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+          gap: 20px;
+             padding: 20px;
+             font-size: 24px;
+             text-align: center;
+             height: 100%;
+             width: 100%;
+             background-color: rgba(255, 255, 255, 0.20);
+             border-radius: 10px;
+        }
+          .container::after {
+            content: "";
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 180px;
+            height: 180px;
+            background-color: rgb(35, 120, 218);
+            border-radius: 50%;
+            z-index: -1;
+            ;
+           
+        }
+            
+        
+       
+         button {
+            margin: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+       
+         hr {
+            height: 3px;
+          background-color: white;
+          width: 50%;
+         
+        }
+         
+           
+       .clock2 {
+          padding: 50px;
+            border-radius: 10px;
+            margin-bottom: 40px; 
+            
+            text-align: center;
+       }
+        .cl {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px ;
+           
+        }
+       h1 {
+        font-size: 48px;
+       }
+           
+            span {
+                font-size: 38px;
+            }
+            .time {
+                font-size: 48px;
+            }
+            .start {
+            background-color: #4CAF50;
+            color: white;        }
+        .stop {
+            background-color: #f0ad4e;
+            color: white;
+        }
+        .reset {
+            background-color: #d9534f;
+            color: white;
+        }
+        .break {
+            background-color: #007bff;
+            color: white;   
+        }
+         
+    </style>
+</head>
+<body>
+       <div class="clock2">
+        <h1>Digital timer</h1>
+            
+         <div class="cl">
+             
+                    <div class="cl2">
+                        <span class="hr">00</span>
+                        
+                        <span>:</span>
+                        <p>hours</p>
+                         
+                    </div>
+                    
+                
+                   <div>
+                     
+                      <span class="min">00</span>
+                      <span>:</span>
+                      <p>min</p>
+                   </div>
+                   
+                  <div>
+                    
+                      <span class="sec">00</span>
+                      <span class="meridian"></span>
+                      <p>sec</p>
+                     
+                   </div>
+                    
+              </div>
+       </div>
+    
+     </div>
+    <div class="hero ">
+            <div class="container ">
+              <div class="clock">
+                <h2>study promodo timer</h2>
+              <hr>
+                   <div>
+                      <p class="time">25:00</p>
+                <button class="start">Start</button>
+                <button class="stop">Stop</button>
+                <button class="reset">Reset</button>
+                <button class="break">5 min break</button>
+                   </div>
+              </div>
+            </div>
+    </div>
+     
+
+      
+    <script>
+        
+       // Digital clock script
+        let hr = document.querySelector('.hr');
+        let min = document.querySelector('.min');
+        let sec = document.querySelector('.sec');
+        
+       let hours = new Date().getHours();
+let meridian = document.querySelector('.meridian');
+
+if (hours >= 12) {
+    meridian.innerHTML = 'pm';
+} else {
+    meridian.innerHTML = 'am';
+}
+   
+   setInterval(() => {
+    let hours = new Date().getHours();
+
+    if (hours >= 12) {
+        meridian.innerHTML = 'pm';
+    } else {
+        meridian.innerHTML = 'am';
+    }
+
+    hr.innerHTML = String(hours % 12 || 12).padStart(2, '0');
+    min.innerHTML = String(new Date().getMinutes()).padStart(2, '0');
+    sec.innerHTML = String(new Date().getSeconds()).padStart(2, '0');
+}, 1000);
+        // Promodo timer script
+        const start = document.querySelector('.start');
+        const stop = document.querySelector('.stop');
+        const reset = document.querySelector('.reset');
+        const breakBtn = document.querySelector('.break');
+        const timeDisplay = document.querySelector('.time');
+        let timeLeft = 1500; // 25 minutes in seconds
+        let timer;
+        let timeleft2 = 300;
+        let timer2;
+       function up2 () {
+            const min = Math.floor(timeleft2 / 60);
+            const sec = Math.floor(timeleft2 % 60);
+            timeDisplay.textContent = `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+       }
+        
+
+        function updateTime() {
+            const min = Math.floor(timeLeft / 60);
+            const sec = Math.floor(timeLeft % 60);
+            timeDisplay.textContent = `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+        }
+        function starter() {
+           
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTime();
+                if (timeLeft <= 0) {
+                    playSound();
+                    clearInterval(timer);
+                    alert('Time is up! Take a break.');
+                    timeLeft = 1500; // Reset to 25 minutes
+                    updateTime();
+                }
+            }, 1000);
+        }
+        function stopper() {
+            clearInterval(timer);
+        }
+        function resetter() {
+            clearInterval(timer);
+            timeLeft = 1500; // Reset to 25 minutes
+            updateTime();
+        }
+    
+   function breakTime() {
+    clearInterval(timer);
+    clearInterval(timer2);
+    timeleft2 = 300;
+    up2();
+    timer2 = setInterval(() => {
+        timeleft2--;
+        up2();
+        if (timeleft2 <= 0) {
+            playSound();
+            clearInterval(timer2);
+            alert('Break is over! Time to get back to work.');
+            timeLeft = 1500; // Reset to 25 minutes
+            updateTime();
+        }
+    },1000);
+   }
+
+ //sound
+function playSound() {
+    const ctx = new AudioContext();
+    const oscillator = ctx.createOscillator();
+    const gainNode = ctx.createGain();
+
+    oscillator.connect(gainNode);
+    gainNode.connect(ctx.destination);
+
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(880, ctx.currentTime);
+    gainNode.gain.setValueAtTime(0.5, ctx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1);
+
+    oscillator.start(ctx.currentTime);
+    oscillator.stop(ctx.currentTime + 1);
+}
+
+
+
+        start.addEventListener('click', starter);
+        stop.addEventListener('click', stopper);
+        reset.addEventListener('click', resetter);
+        breakBtn.addEventListener('click', breakTime);
+    </script>
+</body>
+</html>

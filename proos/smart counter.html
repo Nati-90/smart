@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css?family=Playwrite+AR:100,200,300,regular" rel="stylesheet">
+</head>
+<style>
+    :root {
+        --base-color: white;
+         --basehead-color: rgba(180, 150, 150, 0.675);
+         --basesec-color:gray;
+        --first-color: rgb(4, 4, 40);
+        --second-color: rgb(22, 22, 22);
+        --back-color:  linear-gradient(135deg, #667eea 0%, #764ba2 100%);;
+    }
+    .dark-mode {
+      --base-color: black;
+         --basehead-color: rgb(4, 4, 40);
+         --basesec-color:rgb(22, 22, 22);
+        --second-color: rgb(22, 22, 22);
+        --text-color: white;
+        --back-color: linear-gradient(135deg, #0d0d1a, #1a0533, #0a2a4a);;
+    }
+    body {
+        
+        background: var(--back-color);
+        color: var(--text-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        flex-direction: column;
+
+    }
+    header {
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        background-color: var(--basehead-color);
+        border-radius: 20px;
+        padding: 10px;
+        
+        margin-bottom: 20px;
+    }
+    p {
+        font-size: 30px;
+        text-align: center;
+    }
+
+    h1 {
+        font-weight: bold;
+        text-align: center;
+    }
+    .button1,
+    .button2,
+    .button3 {
+        background-color: blue;
+        border-radius: 5px;
+        padding: 15px;
+        width: 130px;
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+    .nn {
+        transition: all 0.3s ease;
+    }
+    .nn:hover {
+        transform: scale(1.05);
+       
+    }
+    .button3 {
+        background-color: green;
+    }
+     .button1 {
+        background-color: blue;
+    }
+    .button2 {
+        background-color: red;
+    }
+   
+    .btn {
+        background-color: var(--base-color);
+        border-radius: 50%;
+        border: black 1px solid;
+       padding: 0;
+       height: 50px;
+         width: 50px;
+        display: flex;
+        cursor: pointer;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+    }
+    .btn svg {
+        fill: var(--text-color);
+    }
+    .btn svg:last-child {
+        display: none;
+    }
+    .dark-mode  svg:first-child {
+        display: none;
+    }
+    .dark-mode  svg:last-child {
+      display: block;
+     
+    }
+    .dark-mode .btn {
+         border: white 1px solid;
+    }
+    .change {
+        color: red;
+    }
+    .change2 {
+        color: green;
+    }
+    input {
+        margin: 10px;
+        padding: 10px;
+        border-radius: 5px;
+        border: none;
+        width: 200px;
+        
+    }
+    .input-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+</style>
+<body>
+    <header>
+        <button class="btn">
+           
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q14 0 27.5 1t26.5 3q-41 29-65.5 75.5T444-660q0 90 63 153t153 63q55 0 101-24.5t75-65.5q2 13 3 26.5t1 27.5q0 150-105 255T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/></svg>
+             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M565-395q35-35 35-85t-35-85q-35-35-85-35t-85 35q-35 35-35 85t35 85q35 35 85 35t85-35Zm-226.5 56.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Zm326-268Z"/></svg>
+
+        </button>
+        <h1>basic number counter</h1>
+       <div class="input-container">
+         <input type="number" class="numberInput" placeholder="Enter a number size " />
+       </div>
+        
+        <button class="button1 nn increase">increase</button>
+        <button class="button2 nn decrease">decrease</button>
+        <button class="button3 nn reset">reset</button>
+        <p>0</p>
+    </header>
+   
+    <script>
+        const btn = document.querySelector('.btn');
+        btn.addEventListener('click', ()=> {
+            document.body.classList.toggle('dark-mode');
+        }
+        /* 
+        {
+           if( document.body.classList.contains('dark-mode')) {
+            document.body.classList.remove('dark-mode');
+           } else {
+            document.body.classList.add('dark-mode');
+           }
+        }
+        */
+    ) 
+    const numberInput = document.querySelector('.numberInput');
+   const increase = document.querySelector('.increase');
+   const decrease = document.querySelector('.decrease');
+   const reset = document.querySelector('.reset');
+   const p = document.querySelector('p');
+     let number = localStorage.getItem('number');
+
+if (number === null) {
+    number = 0;
+} else {
+    number = Number(number);
+}
+
+   increase.addEventListener('click', ()=> {
+     increaseNumber();
+   })
+   decrease.addEventListener('click', ()=> {
+    decreaseNumber()
+   })
+   reset.addEventListener('click', ()=> {
+     resetNumber();
+     save();
+   })
+
+
+   function increaseNumber() {
+   
+        if(number >= 100) {
+      alert("you hit maximum number");
+     } else  {
+      
+     document.querySelector('p').innerHTML = `${number}`;
+     save();
+     p.classList.add('change2');
+     p.classList.remove('change');
+     }
+     let inputValue = Number(numberInput.value);
+        if (!isNaN(inputValue)) {
+            inputValue === 0 || inputValue === ''
+        } 
+            number = number + inputValue;
+        
+   }
+   
+   function decreaseNumber() {
+     if(number <= 0) {
+      alert("can't decrease further");
+     } else  {
+       
+         
+        document.querySelector('p').innerHTML = `${number}`;
+        save();
+         p.classList.add('change');
+          p.classList.remove('change2');
+       
+     }
+     let inputValue = Number(numberInput.value);
+      if (!isNaN(inputValue)) {
+            inputValue === 0 || inputValue === ''
+        } 
+           
+        number = number - inputValue;
+   }
+   function resetNumber() {
+     number = 0;
+     document.querySelector('p').innerHTML = `${number}`;
+     save();
+   }
+
+   function save() {
+    
+    localStorage.setItem('number', number);
+   }
+
+
+   
+    </script>
+</body>
+</html>
